@@ -1,0 +1,35 @@
+openapi: 3.1.0
+info:
+  title: "STD24007"
+  description: "This is a specification of STD24007"
+  version: 1.0.0
+servers:
+  - url: 'http://localhost:8000'
+paths:
+  /cars:
+    post:
+      requestBody:
+        content:
+          'application/json':
+            schema:
+              $ref:
+                '#Components/schema/identifier'
+      responses:
+        201:
+          description: "Created"
+          content:
+            application/json:
+            schema:
+            type: object
+    Components:
+      parameters:
+        -identifier: string
+        in: path
+        required: true
+        schemas:
+          type: string
+        -brand: string
+        -model: string
+
+
+  
